@@ -4,7 +4,23 @@
     <section class="book-detail">
         <div class="container book-detail__grid">
             <div class="book-detail__cover">
-                <x-book-cover :book="$book" size="xl" />
+                @if ($book['back'])
+                    <div class="gallery" data-gallery>
+                        <div class="gallery__main">
+                            <x-book-cover :book="$book" size="xl" data-gallery-main />
+                        </div>
+                        <div class="gallery__thumbs" role="tablist" aria-label="{{ __('Imágenes del libro') }}">
+                            <button type="button" class="gallery__thumb is-active" data-src="{{ asset($book['cover']) }}?v={{ @filemtime(public_path($book['cover'])) }}" data-alt="{{ __('Portada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Portada') }}">
+                                <img src="{{ asset($book['cover']) }}?v={{ @filemtime(public_path($book['cover'])) }}" alt="" loading="lazy" @if (!empty($book['aspect'])) style="aspect-ratio: {{ $book['aspect'] }}"@endif>
+                            </button>
+                            <button type="button" class="gallery__thumb" data-src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" data-alt="{{ __('Contraportada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Contraportada') }}">
+                                <img src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" alt="" loading="lazy" @if (!empty($book['aspect'])) style="aspect-ratio: {{ $book['aspect'] }}"@endif>
+                            </button>
+                        </div>
+                    </div>
+                @else
+                    <x-book-cover :book="$book" size="xl" />
+                @endif
             </div>
             <div class="book-detail__info">
                 @if ($book['series_title'])
@@ -12,7 +28,7 @@
                 @endif
                 <h1>{{ $book['title'] }}</h1>
                 @if ($book['subtitle'])<p class="book-detail__subtitle">{{ $book['subtitle'] }}</p>@endif
-                <span class="badge badge--{{ $book['status'] }} badge--inline">{{ $book['status_label'] }}@if ($book['release']) · {{ $book['release'] }}@endif</span>
+                @if ($book['status'] !== 'disponible')<span class="badge badge--{{ $book['status'] }} badge--inline">{{ $book['status_label'] }}@if ($book['release']) · {{ $book['release'] }}@endif</span>@endif
 
                 <div class="prose">
                     @foreach (preg_split("/\n\s*\n/", $book['synopsis']) as $p)
@@ -51,3 +67,18 @@
         </section>
     @endif
 @endsection
+
+@if ($book['back'])
+    @push('scripts')
+        <script>
+            document.querySelectorAll('[data-gallery]').forEach((g) => {
+                const main = g.querySelector('[data-gallery-main]');
+                g.querySelectorAll('.gallery__thumb').forEach((t) => t.addEventListener('click', () => {
+                    main.src = t.dataset.src;
+                    main.alt = t.dataset.alt;
+                    g.querySelectorAll('.gallery__thumb').forEach((o) => o.classList.toggle('is-active', o === t));
+                }));
+            });
+        </script>
+    @endpush
+@endif

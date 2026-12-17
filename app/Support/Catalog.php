@@ -114,6 +114,10 @@ class Catalog
         $book['series_type'] = $series['type'] ?? 'saga';
         $book['amazon'] = array_filter($book['amazon']);
 
+        // Contraportada: 'back' explícito o, por convención, la portada con sufijo -contra (img/libros/x.jpg → x-contra.jpg).
+        $back = $book['back'] ?? ($book['cover'] ? preg_replace('/(\.\w+)$/', '-contra$1', $book['cover']) : null);
+        $book['back'] = $back && is_file(public_path($back)) ? $back : null;
+
         return $book;
     }
 

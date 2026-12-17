@@ -36,7 +36,7 @@
                             <a href="{{ lroute('books.show', $book['slug']) }}">
                                 <x-book-cover :book="$book" />
                                 <span class="saga-row__num">@if ($s['is_saga']){{ __('Volumen') }} {{ $book['number'] }}@else{{ $book['age'] }}@endif</span>
-                                <span class="saga-row__status">{{ $book['status_label'] }}</span>
+                                @if ($book['status'] !== 'disponible')<span class="saga-row__status">{{ $book['status_label'] }}</span>@endif
                             </a>
                         </li>
                     @endforeach

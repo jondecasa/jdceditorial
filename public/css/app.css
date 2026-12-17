@@ -190,6 +190,11 @@ p { margin: 0 0 1em; }
 .book-card__subtitle { margin: .2rem 0 0; font-style: italic; color: #6b6f78; }
 
 .badge { position: absolute; top: .8rem; right: -.4rem; padding: .3rem .7rem; border-radius: 4px; font: 600 .7rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: var(--ink); box-shadow: 0 4px 10px rgba(0, 0, 0, .2); }
+.gallery__main .cover { width: 100%; }
+.gallery__thumbs { display: flex; gap: .8rem; margin-top: 1rem; justify-content: center; }
+.gallery__thumb { width: 72px; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s; overflow: hidden; }
+.gallery__thumb img { display: block; width: 100%; height: auto; }
+.gallery__thumb:hover, .gallery__thumb.is-active { opacity: 1; border-color: var(--gold); }
 .badge--disponible { background: #2f7d55; color: #fff; }
 .badge--preventa { background: var(--wine); color: #fff; }
 .badge--inline { position: static; display: inline-block; margin-bottom: 1.5rem; box-shadow: none; }

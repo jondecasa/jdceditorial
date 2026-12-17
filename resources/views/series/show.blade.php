@@ -67,7 +67,7 @@
                                         <h3 class="book-card__title">{{ $book['title'] }}</h3>
                                         <p class="book-card__hook">{{ \Illuminate\Support\Str::before($book['synopsis'], "\n\n") }}</p>
                                     </a>
-                                    <p class="book-card__status">{{ $book['status_label'] }}</p>
+                                    @if ($book['status'] !== 'disponible')<p class="book-card__status">{{ $book['status_label'] }}</p>@endif
                                 </article>
                             @endforeach
                         </div>
@@ -79,7 +79,7 @@
                     <article class="series-book">
                         <a href="{{ lroute('books.show', $book['slug']) }}"><x-book-cover :book="$book" /></a>
                         <div>
-                            <p class="kicker">@if ($series['is_saga']){{ __('Volumen') }} {{ $book['number'] }}@else{{ $book['age'] ?? '' }}@endif · {{ $book['status_label'] }}</p>
+                            <p class="kicker">@if ($series['is_saga']){{ __('Volumen') }} {{ $book['number'] }}@else{{ $book['age'] ?? '' }}@endif@if ($book['status'] !== 'disponible') · {{ $book['status_label'] }}@endif</p>
                             <h3><a href="{{ lroute('books.show', $book['slug']) }}">{{ $book['title'] }}</a></h3>
                             @if ($book['subtitle'])<p class="book-card__subtitle">{{ $book['subtitle'] }}</p>@endif
                             <p>{{ \Illuminate\Support\Str::before($book['synopsis'], "\n\n") }} <a href="{{ lroute('books.show', $book['slug']) }}" class="link-arrow">{{ __('Leer más') }} →</a></p>
