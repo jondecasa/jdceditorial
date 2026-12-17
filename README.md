@@ -1,6 +1,6 @@
 # JDCEditorial · web
 
-Web de la editorial independiente **JDCEditorial** (Laravel 12, PHP 8.2). Sin base de datos para el contenido: el catálogo vive en un archivo de configuración, así que publicar un libro nuevo es editar un archivo.
+Web de la editorial independiente **JDCEditorial** (PHP 8.2). Sin base de datos para el contenido: el catálogo vive en un archivo de configuración, así que publicar un libro nuevo es editar un archivo.
 
 ## Arrancar en local
 

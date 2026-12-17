@@ -1,0 +1,1 @@
+@include('errors.page', ['code' => 404, 'heading' => 'Esta página no existe', 'text' => 'Puede que el enlace esté mal escrito o que la página se haya movido. Desde el inicio encontrarás todos nuestros libros.'])

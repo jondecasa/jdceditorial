@@ -79,7 +79,8 @@
                     <article class="series-book">
                         <a href="{{ lroute('books.show', $book['slug']) }}"><x-book-cover :book="$book" /></a>
                         <div>
-                            <p class="kicker">@if ($series['is_saga']){{ __('Volumen') }} {{ $book['number'] }}@else{{ $book['age'] ?? '' }}@endif@if ($book['status'] !== 'disponible') · {{ $book['status_label'] }}@endif</p>
+                            @php $kicker = $series['is_saga'] ? __('Volumen').' '.$book['number'] : ($book['age'] ?? ''); @endphp
+                            <p class="kicker">{{ $kicker }}{{ $book['status'] !== 'disponible' ? ' · '.$book['status_label'] : '' }}</p>
                             <h3><a href="{{ lroute('books.show', $book['slug']) }}">{{ $book['title'] }}</a></h3>
                             @if ($book['subtitle'])<p class="book-card__subtitle">{{ $book['subtitle'] }}</p>@endif
                             <p>{{ \Illuminate\Support\Str::before($book['synopsis'], "\n\n") }} <a href="{{ lroute('books.show', $book['slug']) }}" class="link-arrow">{{ __('Leer más') }} →</a></p>
