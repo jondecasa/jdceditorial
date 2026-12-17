@@ -267,6 +267,9 @@ p { margin: 0 0 1em; }
 .field--check input { margin-top: .25rem; accent-color: var(--ink); }
 .field__error { color: var(--wine); font-weight: 600; font-size: .85rem; }
 .contact-form .btn { justify-self: start; }
+.recaptcha-note { margin: 0; font-size: .8rem; color: #6b6f78; }
+.recaptcha-note a { color: inherit; }
+.grecaptcha-badge { visibility: hidden; }
 .form-notice { background: var(--paper); border-radius: var(--radius); padding: 2.5rem; }
 .form-notice h2 { margin-top: 0; }
 .contact-aside h3 { margin-top: 0; }

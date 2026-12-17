@@ -48,11 +48,15 @@
                         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                     </div>
 
-                    <label class="field field--captcha">
-                        <span>{{ __('Verificación: ¿cuánto es') }} <strong>{{ $captcha }}</strong>?</span>
-                        <input type="number" name="captcha" required inputmode="numeric" autocomplete="off">
-                        @error('captcha')<small class="field__error">{{ $message }}</small>@enderror
-                    </label>
+                    @isset($recaptcha)
+                        <input type="hidden" name="g-recaptcha-response" value="">
+                    @else
+                        <label class="field field--captcha">
+                            <span>{{ __('Verificación: ¿cuánto es') }} <strong>{{ $captcha }}</strong>?</span>
+                            <input type="number" name="captcha" required inputmode="numeric" autocomplete="off">
+                            @error('captcha')<small class="field__error">{{ $message }}</small>@enderror
+                        </label>
+                    @endisset
 
                     <label class="field--check">
                         <input type="checkbox" name="privacy" value="1" @checked(old('privacy')) required>
@@ -60,7 +64,11 @@
                     </label>
                     @error('privacy')<small class="field__error">{{ $message }}</small>@enderror
 
+                    @error('recaptcha')<p class="field__error">{{ $message }}</p>@enderror
                     <button type="submit" class="btn">{{ __('Enviar mensaje') }}</button>
+                    @isset($recaptcha)
+                        <p class="recaptcha-note">{{ __('Este sitio está protegido por reCAPTCHA y se aplican la') }} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">{{ __('Política de privacidad') }}</a> {{ __('y los') }} <a href="https://policies.google.com/terms" target="_blank" rel="noopener">{{ __('Términos del servicio') }}</a> {{ __('de Google.') }}</p>
+                    @endisset
                 </form>
             @endif
 
@@ -72,3 +80,24 @@
         </div>
     </section>
 @endsection
+
+@isset($recaptcha)
+    @push('scripts')
+        <script src="https://www.google.com/recaptcha/api.js?render={{ $recaptcha }}&hl={{ app()->getLocale() }}" async defer></script>
+        <script>
+            document.querySelector('.contact-form')?.addEventListener('submit', function (e) {
+                const form = this;
+                if (form.dataset.ready) return;
+                e.preventDefault();
+                const button = form.querySelector('button[type=submit]');
+                button.disabled = true;
+                const send = () => grecaptcha.ready(() => grecaptcha.execute(@json($recaptcha), { action: 'contact' }).then((token) => {
+                    form.querySelector('[name="g-recaptcha-response"]').value = token;
+                    form.dataset.ready = '1';
+                    form.submit();
+                }));
+                if (window.grecaptcha) send(); else window.addEventListener('load', send, { once: true });
+            });
+        </script>
+    @endpush
+@endisset

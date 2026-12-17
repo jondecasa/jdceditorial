@@ -78,5 +78,6 @@
             <p><a href="{{ alternate_url('es') }}" hreflang="es" lang="es">Español</a> · <a href="{{ alternate_url('en') }}" hreflang="en" lang="en">English</a></p>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>
