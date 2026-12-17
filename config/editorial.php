@@ -13,7 +13,6 @@ return [
     'description' => 'Editorial independiente que crea y publica libros en papel y digital a través de Amazon.',
 
     'email' => env('EDITORIAL_EMAIL', 'contacto@jdceditorial.com'),
-    'instagram' => env('EDITORIAL_INSTAGRAM', 'jdceditorial'),
 
     // Datos para el aviso legal (LSSI-CE) y la política de privacidad.
     'legal' => [

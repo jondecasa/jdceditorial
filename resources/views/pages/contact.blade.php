@@ -10,17 +10,65 @@
     </section>
 
     <section class="section section--tight">
-        <div class="container contact-cards">
-            <a class="contact-card" href="mailto:{{ config('editorial.email') }}">
-                <span class="feature__icon">✉</span>
-                <h3>{{ __('Correo electrónico') }}</h3>
-                <p>{{ config('editorial.email') }}</p>
-            </a>
-            <a class="contact-card" href="https://instagram.com/{{ config('editorial.instagram') }}" target="_blank" rel="noopener">
-                <span class="feature__icon">◎</span>
-                <h3>Instagram</h3>
-                <p>{{ '@'.config('editorial.instagram') }}</p>
-            </a>
+        <div class="container contact-layout">
+            @if (session('contact_sent'))
+                <div class="form-notice" role="status">
+                    <h2>{{ __('¡Gracias por escribirnos!') }}</h2>
+                    <p>{{ __('Hemos recibido tu mensaje y te responderemos lo antes posible.') }}</p>
+                    <a href="{{ lroute('home') }}" class="btn">{{ __('Volver al inicio') }}</a>
+                </div>
+            @else
+                <form method="POST" action="{{ lroute('contact.send') }}" class="contact-form" novalidate>
+                    @csrf
+                    <div class="form-row">
+                        <label class="field">
+                            <span>{{ __('Nombre') }}</span>
+                            <input type="text" name="name" value="{{ old('name') }}" required maxlength="100" autocomplete="name">
+                            @error('name')<small class="field__error">{{ $message }}</small>@enderror
+                        </label>
+                        <label class="field">
+                            <span>{{ __('Correo electrónico') }}</span>
+                            <input type="email" name="email" value="{{ old('email') }}" required maxlength="150" autocomplete="email">
+                            @error('email')<small class="field__error">{{ $message }}</small>@enderror
+                        </label>
+                    </div>
+                    <label class="field">
+                        <span>{{ __('Asunto') }} <em>({{ __('opcional') }})</em></span>
+                        <input type="text" name="subject" value="{{ old('subject') }}" maxlength="150">
+                        @error('subject')<small class="field__error">{{ $message }}</small>@enderror
+                    </label>
+                    <label class="field">
+                        <span>{{ __('Mensaje') }}</span>
+                        <textarea name="message" rows="7" required maxlength="5000">{{ old('message') }}</textarea>
+                        @error('message')<small class="field__error">{{ $message }}</small>@enderror
+                    </label>
+
+                    {{-- Campo trampa: invisible para personas, los bots suelen rellenarlo --}}
+                    <div class="field--hp" aria-hidden="true">
+                        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                    </div>
+
+                    <label class="field field--captcha">
+                        <span>{{ __('Verificación: ¿cuánto es') }} <strong>{{ $captcha }}</strong>?</span>
+                        <input type="number" name="captcha" required inputmode="numeric" autocomplete="off">
+                        @error('captcha')<small class="field__error">{{ $message }}</small>@enderror
+                    </label>
+
+                    <label class="field--check">
+                        <input type="checkbox" name="privacy" value="1" @checked(old('privacy')) required>
+                        <span>{{ __('He leído y acepto la') }} <a href="{{ lroute('legal.privacy') }}" target="_blank">{{ __('política de privacidad') }}</a>.</span>
+                    </label>
+                    @error('privacy')<small class="field__error">{{ $message }}</small>@enderror
+
+                    <button type="submit" class="btn">{{ __('Enviar mensaje') }}</button>
+                </form>
+            @endif
+
+            <aside class="contact-aside">
+                <h3>{{ __('¿Prefieres el correo?') }}</h3>
+                <p><a href="mailto:{{ config('editorial.email') }}">{{ config('editorial.email') }}</a></p>
+                <p class="contact-aside__note">{{ __('Solemos responder en uno o dos días laborables.') }}</p>
+            </aside>
         </div>
     </section>
 @endsection

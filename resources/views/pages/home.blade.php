@@ -95,11 +95,11 @@
     <section class="section cta">
         <div class="container cta__inner">
             <x-logo variant="symbol" class="cta__symbol" />
-            <h2>{{ __('Sé el primero en saber cuándo sale') }}</h2>
-            <p class="lead">{{ __('Seguimos el proceso de cada libro en Instagram: bocetos, portadas y fechas de lanzamiento.') }}</p>
+            <h2>{{ __('¿Hablamos?') }}</h2>
+            <p class="lead">{{ __('Lectores, librerías, colegios o prensa: escríbenos y te responderemos encantados.') }}</p>
             <div class="hero__actions hero__actions--center">
-                <a href="https://instagram.com/{{ config('editorial.instagram') }}" class="btn" target="_blank" rel="noopener">{{ __('Síguenos en Instagram') }}</a>
-                <a href="{{ lroute('contact') }}" class="btn btn--ghost">{{ __('Escríbenos') }}</a>
+                <a href="{{ lroute('contact') }}" class="btn">{{ __('Escríbenos') }}</a>
+                <a href="{{ lroute('books.index') }}" class="btn btn--ghost">{{ __('Ver el catálogo') }}</a>
             </div>
         </div>
     </section>

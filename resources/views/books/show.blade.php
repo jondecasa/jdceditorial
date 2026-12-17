@@ -24,7 +24,7 @@
                     @forelse ($book['amazon'] as $store => $url)
                         <a href="{{ $url }}" class="btn btn--amazon" target="_blank" rel="noopener sponsored">{{ __('Comprar en') }} Amazon.{{ $store }}</a>
                     @empty
-                        <p class="buy__soon">{{ __('Aún no está a la venta.') }} <a href="https://instagram.com/{{ config('editorial.instagram') }}" target="_blank" rel="noopener">{{ __('Síguenos') }}</a> {{ __('para enterarte del lanzamiento.') }}</p>
+                        <p class="buy__soon">{{ __('Aún no está a la venta.') }} <a href="{{ lroute('contact') }}">{{ __('Escríbenos') }}</a> {{ __('y te avisamos cuando salga.') }}</p>
                     @endforelse
                 </div>
 

@@ -61,8 +61,8 @@
                 <a href="{{ lroute('brand') }}">{{ __('Marca') }}</a>
             </div>
             <div>
-                <h4>{{ __('Síguenos') }}</h4>
-                <a href="https://instagram.com/{{ config('editorial.instagram') }}" target="_blank" rel="noopener">Instagram · {{ '@'.config('editorial.instagram') }}</a>
+                <h4>{{ __('Contacto') }}</h4>
+                <a href="{{ lroute('contact') }}">{{ __('Formulario de contacto') }}</a>
                 <a href="mailto:{{ config('editorial.email') }}">{{ config('editorial.email') }}</a>
             </div>
             <div>

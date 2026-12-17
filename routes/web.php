@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,7 +16,8 @@ Route::middleware('locale:es')->group(function () {
     Route::get('/colecciones/{slug}', [CatalogController::class, 'series'])->name('series.show');
 
     Route::view('/sobre-nosotros', 'pages.about')->name('about');
-    Route::view('/contacto', 'pages.contact')->name('contact');
+    Route::get('/contacto', [ContactController::class, 'show'])->name('contact');
+    Route::post('/contacto', [ContactController::class, 'send'])->middleware('throttle:5,10')->name('contact.send');
     Route::view('/marca', 'pages.brand')->name('brand');
 
     Route::view('/aviso-legal', 'legal.notice')->name('legal.notice');
@@ -30,7 +32,8 @@ Route::prefix('en')->name('en.')->middleware('locale:en')->group(function () {
     Route::get('/series/{slug}', [CatalogController::class, 'series'])->name('series.show');
 
     Route::view('/about', 'pages.about')->name('about');
-    Route::view('/contact', 'pages.contact')->name('contact');
+    Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+    Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,10')->name('contact.send');
     Route::view('/brand', 'pages.brand')->name('brand');
 
     Route::view('/legal-notice', 'legal.en.notice')->name('legal.notice');

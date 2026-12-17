@@ -252,6 +252,26 @@ p { margin: 0 0 1em; }
 .prose--legal { max-width: 50rem; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .95rem; }
 .prose th, .prose td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid rgba(20, 33, 61, .12); }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; align-items: start; }
+.contact-form { display: grid; gap: 1.2rem; background: var(--paper); border-radius: var(--radius); padding: 2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.field { display: grid; gap: .4rem; }
+.field > span { font-weight: 600; font-size: .9rem; }
+.field em { font-weight: 400; font-style: normal; color: #6b6f78; }
+.field input, .field textarea { width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 1px solid rgba(20, 33, 61, .18); border-radius: 10px; padding: .75rem .9rem; }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+.field textarea { resize: vertical; min-height: 9rem; }
+.field--captcha input { max-width: 8rem; }
+.field--hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.field--check { display: flex; gap: .6rem; align-items: flex-start; font-size: .92rem; }
+.field--check input { margin-top: .25rem; accent-color: var(--ink); }
+.field__error { color: var(--wine); font-weight: 600; font-size: .85rem; }
+.contact-form .btn { justify-self: start; }
+.form-notice { background: var(--paper); border-radius: var(--radius); padding: 2.5rem; }
+.form-notice h2 { margin-top: 0; }
+.contact-aside h3 { margin-top: 0; }
+.contact-aside a { color: var(--wine); font-weight: 600; word-break: break-all; }
+.contact-aside__note { color: #6b6f78; font-size: .92rem; }
 .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 760px; }
 .contact-card { display: block; text-decoration: none; background: var(--paper); border-radius: var(--radius); padding: 2rem; transition: transform .2s ease; }
 .contact-card:hover { transform: translateY(-4px); }
@@ -325,6 +345,8 @@ p { margin: 0 0 1em; }
     .saga-row { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .saga-row__num { font-size: .9rem; }
     .series-book { grid-template-columns: 110px 1fr; gap: 1.2rem; }
+    .contact-layout, .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 1.4rem; }
     .section__head--row { flex-direction: column; align-items: start; }
     .book-grid, .book-grid--workbooks { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.2rem; }
     .site-footer__grid { grid-template-columns: 1fr; }

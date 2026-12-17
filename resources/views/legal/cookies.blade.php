@@ -8,6 +8,6 @@
         <tr><td>XSRF-TOKEN</td><td>Seguridad: protección frente a falsificación de peticiones</td><td>{{ config('session.lifetime') }} minutos</td></tr>
     </tbody>
 </table>
-<p>Al pulsar en enlaces a Amazon o Instagram saldrás de este sitio; esos servicios aplican sus propias políticas de cookies. Las tipografías se cargan desde Bunny Fonts, un servicio europeo que no utiliza cookies.</p>
+<p>Al pulsar en enlaces a Amazon saldrás de este sitio; esos servicios aplican sus propias políticas de cookies. Las tipografías se cargan desde Bunny Fonts, un servicio europeo que no utiliza cookies.</p>
 <p>Si en el futuro se incorporan cookies no técnicas, se solicitará tu consentimiento previo.</p>
 @endsection
