@@ -12,7 +12,7 @@ return [
     'tagline' => 'Historias que se quedan contigo',
     'description' => 'Editorial independiente que crea y publica libros en papel y digital a través de Amazon.',
 
-    'email' => env('EDITORIAL_EMAIL', 'contacto@jdceditorial.com'),
+    'email' => env('EDITORIAL_EMAIL', 'info@jdceditorial.com'),
 
     // Datos para el aviso legal (LSSI-CE) y la política de privacidad.
     'legal' => [
