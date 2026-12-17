@@ -123,15 +123,18 @@ class ContactController extends Controller
     {
         Storage::disk('local')->append('contacto.jsonl', json_encode($entry, JSON_UNESCAPED_UNICODE));
 
-        try {
-            Mail::raw(
-                "Nombre: {$entry['name']}\nCorreo: {$entry['email']}\nIdioma: {$entry['locale']}\n\n{$entry['message']}",
-                fn ($m) => $m->to(config('editorial.email'))
-                    ->replyTo($entry['email'], $entry['name'])
-                    ->subject('[Web] '.($entry['subject'] ?: 'Mensaje de '.$entry['name']))
-            );
-        } catch (\Throwable $e) {
-            Log::warning('Contacto: no se pudo enviar el correo', ['error' => $e->getMessage()]);
-        }
+        // Se envía después de responder al visitante: si el SMTP tarda, la web no se queda esperando.
+        dispatch(function () use ($entry) {
+            try {
+                Mail::raw(
+                    "Nombre: {$entry['name']}\nCorreo: {$entry['email']}\nIdioma: {$entry['locale']}\n\n{$entry['message']}",
+                    fn ($m) => $m->to(config('editorial.email'))
+                        ->replyTo($entry['email'], $entry['name'])
+                        ->subject('[Web] '.($entry['subject'] ?: 'Mensaje de '.$entry['name']))
+                );
+            } catch (\Throwable $e) {
+                Log::warning('Contacto: no se pudo enviar el correo', ['error' => $e->getMessage()]);
+            }
+        })->afterResponse();
     }
 }
