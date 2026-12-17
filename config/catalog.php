@@ -117,7 +117,7 @@ return [
             'formats' => ['Tapa blanda', 'Kindle'],
             'languages' => ['Español'],
             'cover' => 'img/libros/la-falsificadora-de-reyes.jpg',
-            'amazon' => ['es' => 'https://www.amazon.es/dp/B0HWFZX2YN', 'com' => 'https://www.amazon.com/dp/B0HWFZX2YN'],
+            'amazon' => ['es' => 'https://www.amazon.es/dp/B0HWFFMS61', 'com' => 'https://www.amazon.com/dp/B0HWFFMS61'],
             'en' => [
                 'slug' => 'the-forger-of-kings',
                 'status' => 'proximamente',
