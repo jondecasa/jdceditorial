@@ -118,6 +118,15 @@ class Catalog
         $back = $book['back'] ?? ($book['cover'] ? preg_replace('/(\.\w+)$/', '-contra$1', $book['cover']) : null);
         $book['back'] = $back && is_file(public_path($back)) ? $back : null;
 
+        // Fotos del interior, por convención: img/libros/interior/<portada>-1.jpg, -2.jpg…
+        $book['interior'] = [];
+        if ($book['cover']) {
+            $base = dirname($book['cover']).'/interior/'.pathinfo($book['cover'], PATHINFO_FILENAME);
+            for ($i = 1; is_file(public_path("$base-$i.jpg")); $i++) {
+                $book['interior'][] = "$base-$i.jpg";
+            }
+        }
+
         return $book;
     }
 

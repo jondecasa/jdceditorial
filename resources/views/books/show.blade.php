@@ -16,6 +16,11 @@
                             <button type="button" class="gallery__thumb" data-src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" data-alt="{{ __('Contraportada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Contraportada') }}">
                                 <img src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" alt="" loading="lazy" @if (!empty($book['aspect'])) style="aspect-ratio: {{ $book['aspect'] }}"@endif>
                             </button>
+                            @foreach ($book['interior'] as $photo)
+                                <button type="button" class="gallery__thumb gallery__thumb--wide" data-wide data-src="{{ asset($photo) }}?v={{ @filemtime(public_path($photo)) }}" data-alt="{{ __('Páginas interiores de :title', ['title' => $book['title']]) }} ({{ $loop->iteration }})" aria-label="{{ __('Interior') }} {{ $loop->iteration }}">
+                                    <img src="{{ asset($photo) }}?v={{ @filemtime(public_path($photo)) }}" alt="" loading="lazy">
+                                </button>
+                            @endforeach
                         </div>
                     </div>
                 @else
@@ -76,6 +81,7 @@
                 g.querySelectorAll('.gallery__thumb').forEach((t) => t.addEventListener('click', () => {
                     main.src = t.dataset.src;
                     main.alt = t.dataset.alt;
+                    main.classList.toggle('cover--wide', 'wide' in t.dataset);
                     g.querySelectorAll('.gallery__thumb').forEach((o) => o.classList.toggle('is-active', o === t));
                 }));
             });
