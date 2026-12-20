@@ -310,7 +310,7 @@ return [
                 'subtitle' => '80 activities for children with ASD',
                 'cover' => 'img/libros/en/making-friends-at-school.jpg',
                 'amazon' => ['com' => null],
-                'synopsis' => "Can I play with you?\n\nAn 80-activity workbook for children with ASD aged 6 to 9 who are starting to read and write. It covers the social situations of school life: having conversations, understanding how others feel, joining a game at break, winning and losing, making friends, telling a joke from teasing, setting limits and asking for help.\n\nNo forced eye contact, and a reminder that being alone at break is OK too. With Leo, Sara and Lumi the lighthouse otter. Includes a guide for adults, 24 cut-out cards and a certificate.",
+                'synopsis' => "Can I play with you?\n\nAn 80-activity workbook for children with ASD aged 6 to 9 who are starting to read and write. It covers the social situations of school life: having conversations, understanding how others feel, joining a game at recess, winning and losing, making friends, telling a joke from teasing, setting limits and asking for help.\n\nNo forced eye contact, and a reminder that being alone at recess is OK too. With Leo, Sara and Lumi the lighthouse otter. Includes a guide for adults, 24 cut-out cards and a certificate.",
                 'age' => 'Ages 6-9',
                 'formats' => ['Colour paperback'],
                 'languages' => ['English'],
