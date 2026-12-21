@@ -52,3 +52,14 @@ if (! function_exists('alternate_url')) {
         return lroute($base, $params, $locale);
     }
 }
+
+if (! function_exists('zoom_asset')) {
+    /** Versión grande de una imagen de libro (img/libros/zoom/….webp) o la propia imagen si no existe. */
+    function zoom_asset(string $path): string
+    {
+        $zoom = preg_replace('#^img/libros/(.+)\.\w+$#', 'img/libros/zoom/$1.webp', $path);
+        $path = is_file(public_path($zoom)) ? $zoom : $path;
+
+        return asset($path).'?v='.@filemtime(public_path($path));
+    }
+}

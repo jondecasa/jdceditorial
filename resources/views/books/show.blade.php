@@ -7,17 +7,20 @@
                 @if ($book['back'])
                     <div class="gallery" data-gallery>
                         <div class="gallery__main">
-                            <x-book-cover :book="$book" size="xl" data-gallery-main />
+                            <button type="button" class="gallery__zoom" data-gallery-zoom aria-label="{{ __('Ampliar imagen') }}">
+                                <x-book-cover :book="$book" size="xl" data-gallery-main />
+                                <span class="gallery__hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>{{ __('Ampliar') }}</span>
+                            </button>
                         </div>
                         <div class="gallery__thumbs" role="tablist" aria-label="{{ __('Imágenes del libro') }}">
-                            <button type="button" class="gallery__thumb is-active" data-src="{{ asset($book['cover']) }}?v={{ @filemtime(public_path($book['cover'])) }}" data-alt="{{ __('Portada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Portada') }}">
+                            <button type="button" class="gallery__thumb is-active" data-zoom="{{ zoom_asset($book['cover']) }}" data-src="{{ asset($book['cover']) }}?v={{ @filemtime(public_path($book['cover'])) }}" data-alt="{{ __('Portada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Portada') }}">
                                 <img src="{{ asset($book['cover']) }}?v={{ @filemtime(public_path($book['cover'])) }}" alt="" loading="lazy" @if (!empty($book['aspect'])) style="aspect-ratio: {{ $book['aspect'] }}"@endif>
                             </button>
-                            <button type="button" class="gallery__thumb" data-src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" data-alt="{{ __('Contraportada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Contraportada') }}">
+                            <button type="button" class="gallery__thumb" data-zoom="{{ zoom_asset($book['back']) }}" data-src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" data-alt="{{ __('Contraportada de :title', ['title' => $book['title']]) }}" aria-label="{{ __('Contraportada') }}">
                                 <img src="{{ asset($book['back']) }}?v={{ @filemtime(public_path($book['back'])) }}" alt="" loading="lazy" @if (!empty($book['aspect'])) style="aspect-ratio: {{ $book['aspect'] }}"@endif>
                             </button>
                             @foreach ($book['interior'] as $photo)
-                                <button type="button" class="gallery__thumb gallery__thumb--wide" data-wide data-src="{{ asset($photo) }}?v={{ @filemtime(public_path($photo)) }}" data-alt="{{ __('Páginas interiores de :title', ['title' => $book['title']]) }} ({{ $loop->iteration }})" aria-label="{{ __('Interior') }} {{ $loop->iteration }}">
+                                <button type="button" class="gallery__thumb gallery__thumb--wide" data-wide data-zoom="{{ zoom_asset($photo) }}" data-src="{{ asset($photo) }}?v={{ @filemtime(public_path($photo)) }}" data-alt="{{ __('Páginas interiores de :title', ['title' => $book['title']]) }} ({{ $loop->iteration }})" aria-label="{{ __('Interior') }} {{ $loop->iteration }}">
                                     <img src="{{ asset($photo) }}?v={{ @filemtime(public_path($photo)) }}" alt="" loading="lazy">
                                 </button>
                             @endforeach
@@ -75,16 +78,16 @@
 
 @if ($book['back'])
     @push('scripts')
-        <script>
-            document.querySelectorAll('[data-gallery]').forEach((g) => {
-                const main = g.querySelector('[data-gallery-main]');
-                g.querySelectorAll('.gallery__thumb').forEach((t) => t.addEventListener('click', () => {
-                    main.src = t.dataset.src;
-                    main.alt = t.dataset.alt;
-                    main.classList.toggle('cover--wide', 'wide' in t.dataset);
-                    g.querySelectorAll('.gallery__thumb').forEach((o) => o.classList.toggle('is-active', o === t));
-                }));
-            });
-        </script>
+        <dialog class="zoom" data-zoom-dialog aria-label="{{ __('Imagen ampliada') }}">
+            <div class="zoom__bar">
+                <button type="button" data-zoom-out aria-label="{{ __('Reducir') }}">−</button>
+                <button type="button" data-zoom-in aria-label="{{ __('Aumentar') }}">+</button>
+                <button type="button" data-zoom-close aria-label="{{ __('Cerrar') }}">×</button>
+            </div>
+            <button type="button" class="zoom__nav zoom__nav--prev" data-zoom-prev aria-label="{{ __('Imagen anterior') }}">‹</button>
+            <div class="zoom__stage" data-zoom-stage tabindex="0"><img alt="" draggable="false"></div>
+            <button type="button" class="zoom__nav zoom__nav--next" data-zoom-next aria-label="{{ __('Imagen siguiente') }}">›</button>
+        </dialog>
+        <script src="{{ asset('js/gallery.js') }}?v={{ @filemtime(public_path('js/gallery.js')) }}"></script>
     @endpush
 @endif
