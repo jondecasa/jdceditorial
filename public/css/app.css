@@ -178,6 +178,8 @@ p { margin: 0 0 1em; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
 .feature { background: var(--white); border: 1px solid rgba(20, 33, 61, .08); border-radius: var(--radius); padding: 2rem; }
 .section:not(.section--paper) .feature { background: var(--paper); border-color: transparent; }
+.features--places { display: flex; flex-wrap: wrap; justify-content: center; }
+.features--places .feature { flex: 0 1 max(260px, calc((100% - 2 * 1.5rem) / 3)); }
 .feature__icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--gold); font-size: 1.4rem; margin-bottom: 1.2rem; }
 
 /* Tarjetas de libro ------------------------------------------------------- */
@@ -361,6 +363,7 @@ html.is-zooming { overflow: hidden; }
     .book-grid--workbooks { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 760px) {
+    .features--places .feature { flex-basis: 100%; }
     body { font-size: 16px; }
     .section { padding: 4rem 0; }
     .nav-toggle__btn { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }

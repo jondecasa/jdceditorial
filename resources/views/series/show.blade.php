@@ -25,7 +25,7 @@
         <section class="section" id="mundo">
             <div class="container">
                 <div class="section__head"><p class="kicker">{{ __('El mundo') }}</p><h2>{{ __('Donde ocurre todo') }}</h2></div>
-                <div class="features">
+                <div class="features features--places">
                     @foreach ($series['places'] as $place)
                         <div class="feature"><h3>{{ $place['name'] }}</h3><p>{{ $place['text'] }}</p></div>
                     @endforeach
