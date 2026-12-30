@@ -30,6 +30,14 @@
                         <div class="feature"><h3>{{ $place['name'] }}</h3><p>{{ $place['text'] }}</p></div>
                     @endforeach
                 </div>
+                @if ($series['map'])
+                    <figure class="world-map">
+                        <a href="{{ zoom_asset($series['map']['image']) }}" target="_blank" rel="noopener" aria-label="{{ __('Ampliar el mapa') }}">
+                            <img src="{{ asset($series['map']['image']) }}?v={{ @filemtime(public_path($series['map']['image'])) }}" alt="{{ $series['map']['alt'] }}" width="920" height="1440" loading="lazy">
+                        </a>
+                        <figcaption>{{ __('Pulsa el mapa para verlo en grande.') }}</figcaption>
+                    </figure>
+                @endif
             </div>
         </section>
     @endif

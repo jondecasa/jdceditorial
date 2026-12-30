@@ -134,7 +134,7 @@ class Catalog
     {
         $series = array_merge([
             'kicker' => null, 'tagline' => null, 'description' => '', 'status' => 'proximamente',
-            'accent' => '#7A2E3A', 'places' => [], 'characters' => [], 'type' => 'saga',
+            'accent' => '#7A2E3A', 'places' => [], 'characters' => [], 'map' => null, 'type' => 'saga',
         ], $this->localize($key, $series));
 
         $series['status_label'] = __(self::STATUS_LABELS[$series['status']] ?? ucfirst($series['status']));

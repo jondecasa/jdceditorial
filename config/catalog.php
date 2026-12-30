@@ -35,6 +35,7 @@ return [
             'description' => 'En el Reino de Auren, la magia es un fuego que solo arde en la sangre de los reyes, y todo difunto debe entregarse a La Pira. Una falsificadora de los bajos fondos, un capitán que juró odiarla y un testamento que puede cambiarlo todo. Una trilogía de enemigos a amantes, intriga de corte y secretos que llevan tres siglos ardiendo.',
             'status' => 'proximamente',
             'accent' => '#A3402A',
+            'map' => ['image' => 'img/libros/mapa-auren.jpg', 'alt' => 'Mapa del Reino de Auren: las Minas de Sal Negra al norte, Calcinia y La Pira en el centro, las Tierras Cenicientas al oeste y Puerto Gris al sur'],
             'places' => [
                 ['name' => 'Calcinia', 'text' => 'La capital: murallas de basalto, faroles que nunca se apagan y un cielo siempre velado de humo.'],
                 ['name' => 'El Barrio de las Plumas', 'text' => 'Callejones de tinta y papel donde escribanos y falsificadores venden firmas, sellos y secretos.'],
@@ -53,6 +54,7 @@ return [
             ],
             'en' => [
                 'slug' => 'ash-and-crown',
+                'map' => ['image' => 'img/libros/en/mapa-auren.jpg', 'alt' => 'Map of the Kingdom of Auren: the Black Salt Mines to the north, Calcinia and the Pyre in the center, the Ashlands to the west and Port Gray to the south'],
                 'title' => 'Ash and Crown',
                 'kicker' => 'Our first series · Romantic fantasy',
                 'tagline' => 'One lie to save the throne. One truth that will set it on fire.',
@@ -124,7 +126,7 @@ return [
                 'title' => 'The Forger of Kings',
                 'subtitle' => 'Ash and Crown I',
                 'synopsis' => "In Calcinia, magic is royal blood and every lie is paid for at the stake.\n\nLía Morvel has spent her whole life forging the signatures of the powerful without ever being caught. Until the king dies and Captain Darian Corvalán, the man who locked her brother in the mines, knocks on her door with an impossible offer: forge the royal will to stop a murderous duke from seizing the throne.\n\nIn exchange, her brother’s freedom. If she fails, the gallows for them both.\n\nBut when Lía presses the royal seal, the wax ignites with a fire that only the blood of kings should be able to wake. And now the captain who swore to hate her is the only thing standing between her and everyone who wants to watch her burn.",
-                'formats' => ['Paperback', 'Kindle'],
+                'formats' => ['Paperback', 'Hardcover', 'Kindle'],
                 'languages' => ['English'],
                 'cover' => 'img/libros/en/the-forger-of-kings.jpg',
                 'amazon' => ['com' => 'https://www.amazon.com/dp/B0HXCDH4DV', 'co.uk' => 'https://www.amazon.co.uk/dp/B0HXCDH4DV'],
@@ -150,7 +152,7 @@ return [
                 'title' => 'The Court of Embers',
                 'subtitle' => 'Ash and Crown II',
                 'synopsis' => "She saved the throne with a lie. Now she has to live inside it.\n\nPassed off as the queen’s long-lost cousin, Lía Morvel trades the Quill Quarter for the Ember Palace: a court where everything you touch might be poisoned, every hearth hides a secret and a forger must pretend, every single day, that royal blood runs in her veins.\n\nDarian Corvalán, her bodyguard, is the only one she trusts. And the only one sworn to protect someone else.\n\nAs the fire in her hands grows stronger, Lía begins to suspect that the Ember is not what the kingdom believes.",
-                'formats' => ['Kindle'],
+                'formats' => ['Paperback', 'Hardcover', 'Kindle'],
                 'languages' => ['English'],
                 'cover' => 'img/libros/en/the-court-of-embers.jpg',
                 'amazon' => ['com' => 'https://www.amazon.com/dp/B0HXCRVKZP', 'co.uk' => 'https://www.amazon.co.uk/dp/B0HXCRVKZP'],
